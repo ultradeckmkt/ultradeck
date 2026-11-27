@@ -629,10 +629,9 @@
   gap: var(--espacio-12);
 }
 
-/* Tres insignias: una sola fila en todos los anchos; con dos columnas, en
-   celular la tercera quedaba sola. */
+/* Dos insignias: las dos columnas del patrón, una sola fila en todos los
+   anchos. */
 [data-page="inicio"] .inicio__nosotros .ud-insignias {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   /* Mismo ancho que el párrafo de abajo (--ancho-texto). El patrón saca la
      fila --espacio-4 por cada lado para esconder el primer divisor y lo
      recupera con el relleno de cada insignia; por eso se suman aquí: así la

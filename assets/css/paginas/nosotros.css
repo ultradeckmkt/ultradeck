@@ -67,9 +67,11 @@
 
 /* Misión y visión ---------------------------------------------------------- */
 
+/* Misión y visión: en dos columnas, la fila las estira al mismo alto. En
+   celular, apiladas, cada una mide lo que su texto (sin grid-auto-rows: 1fr,
+   que dejaba un hueco bajo la visión por ser más corta). */
 [data-plantilla="nosotros"] .nos__proposito {
   display: grid;
-  grid-auto-rows: 1fr;
   gap: var(--espacio-6);
   margin-top: var(--espacio-8);
 }
@@ -128,9 +130,16 @@
 
 /* Maquinaria --------------------------------------------------------------- */
 
+/* Cinco tarjetas. Para que la última fila no quede con hueco:
+     celular       una columna
+     48rem         dos columnas; la quinta ocupa la fila entera y se pone
+                   en horizontal (imagen a la izquierda, texto a la derecha)
+     64rem         rejilla de seis: arriba las dos acanaladoras y la
+                   guillotina (dos partes cada una); abajo las dos
+                   foldeadoras (tres partes cada una), en horizontal
+   Las tarjetas de una misma fila se estiran al mismo alto. */
 [data-plantilla="nosotros"] .nos__maquinas {
   display: grid;
-  grid-auto-rows: 1fr;
   gap: var(--espacio-4);
   margin-top: var(--espacio-8);
 }
@@ -140,6 +149,22 @@
   border: var(--borde) solid var(--tarjeta-borde, var(--color-linea));
   border-radius: var(--radio-lg);
   background-color: var(--color-superficie-1);
+}
+
+/* Marco 4:3 sobre blanco: las fotos de catálogo vienen sobre fondo blanco
+   y se muestran completas (contain), sin recortar la máquina; la KR-18,
+   tomada en sitio, ya es 4:3 y llena el marco. */
+[data-plantilla="nosotros"] .nos__maquina-imagen {
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--espacio-4);
+  border-radius: var(--radio-sm);
+  background-color: var(--color-blanco);
+}
+
+[data-plantilla="nosotros"] .nos__maquina-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 [data-plantilla="nosotros"] .nos__maquina-nombre {
@@ -161,12 +186,6 @@
 
 [data-plantilla="nosotros"] .nos__insignias {
   margin-top: var(--espacio-8);
-}
-
-/* Tres insignias: una sola fila en todos los anchos; con dos columnas, en
-   celular la tercera quedaba sola. */
-[data-plantilla="nosotros"] .ud-insignias {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 [data-plantilla="nosotros"] .nos__encabezado-carrusel {
@@ -209,6 +228,20 @@
   [data-plantilla="nosotros"] .nos__maquinas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* La quinta, a lo ancho y en horizontal: misma proporción de imagen, la
+     mitad del ancho. */
+  [data-plantilla="nosotros"] .nos__maquina:last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espacio-6);
+    align-items: center;
+  }
+
+  [data-plantilla="nosotros"] .nos__maquina:last-child .nos__maquina-imagen {
+    margin-bottom: 0;
+  }
 }
 
 /* Escritorio ------------------------------------------------------------------ */
@@ -226,7 +259,23 @@
   }
 
   [data-plantilla="nosotros"] .nos__maquinas {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  [data-plantilla="nosotros"] .nos__maquina {
+    grid-column: span 2;
+  }
+
+  [data-plantilla="nosotros"] .nos__maquina:nth-child(n + 4) {
+    grid-column: span 3;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espacio-6);
+    align-items: center;
+  }
+
+  [data-plantilla="nosotros"] .nos__maquina:nth-child(n + 4) .nos__maquina-imagen {
+    margin-bottom: 0;
   }
 
   [data-plantilla="nosotros"] .nos__proyectos {

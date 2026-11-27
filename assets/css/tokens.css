@@ -152,8 +152,10 @@
   --sombra-tarjeta: 0 8px 24px color-mix(in srgb, var(--color-negro) 45%, transparent);
   --sombra-tarjeta-clara: 0 8px 24px color-mix(in srgb, var(--color-primario) 16%, transparent);
   --transicion-tarjeta: 200ms ease;
-  /* Vuelta completa de la barra de clientes del home: lenta a propósito. */
-  --duracion-clientes: 60s;
+  /* Vuelta completa de la barra de clientes del home: lenta a propósito.
+     Depende del número de marcas: con 16 eran 60s; con 12, 44s conserva la
+     misma velocidad. Si cambia la lista, se ajusta en proporción. */
+  --duracion-clientes: 44s;
   /* Vuelta completa del realce de las cifras del hero: 2.5 s por tarjeta. */
   --duracion-cifras: 10s;
 }

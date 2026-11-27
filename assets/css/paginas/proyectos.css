@@ -16,12 +16,6 @@
   font-size: var(--titulo-subseccion);
 }
 
-[data-plantilla="proyectos"] .proy__texto {
-  max-width: 68ch;
-  margin-top: var(--espacio-4);
-  color: var(--color-texto-suave);
-}
-
 /* Hero ------------------------------------------------------------------ */
 
 [data-plantilla="proyectos"] .proy__hero {
@@ -97,12 +91,6 @@
   margin-top: var(--espacio-8);
 }
 
-/* Tres insignias: una sola fila en todos los anchos; con dos columnas, en
-   celular la tercera quedaba sola. */
-[data-plantilla="proyectos"] .ud-insignias {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 [data-plantilla="proyectos"] .proy__cifras {
   margin-top: var(--espacio-8);
 }
@@ -123,7 +111,23 @@
 /* Escritorio ----------------------------------------------------------------- */
 
 @media (min-width: 64rem) {
+  /* Tres por fila sobre una rejilla de seis partes (dos por tarjeta), para
+     poder centrar una última fila incompleta: si quedan dos, empiezan en la
+     segunda parte; si queda una, en la tercera. Vale con cualquier número
+     de obras. */
   [data-plantilla="proyectos"] .proy__obras {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  [data-plantilla="proyectos"] .proy__obra {
+    grid-column: span 2;
+  }
+
+  [data-plantilla="proyectos"] .proy__obra:nth-child(3n + 1):nth-last-child(2) {
+    grid-column: 2 / span 2;
+  }
+
+  [data-plantilla="proyectos"] .proy__obra:nth-child(3n + 1):last-child {
+    grid-column: 3 / span 2;
   }
 }

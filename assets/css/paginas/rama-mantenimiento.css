@@ -163,6 +163,12 @@
   margin-top: var(--espacio-8);
 }
 
+/* Tres insignias: una sola fila en todos los anchos; con las dos columnas
+   del patrón, en celular la tercera quedaba sola. */
+[data-page="mantenimiento"] .ud-insignias {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 [data-page="mantenimiento"] .mant__marcas {
   margin-top: var(--espacio-8);
   color: var(--color-texto-suave);
@@ -237,10 +243,6 @@
 @media (min-width: 64rem) {
   [data-page="mantenimiento"] .mant__senales {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  [data-page="mantenimiento"] .ud-insignias {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   [data-page="mantenimiento"] .mant__proyectos,

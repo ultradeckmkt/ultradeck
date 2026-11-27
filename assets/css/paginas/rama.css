@@ -153,6 +153,12 @@
   margin-top: var(--espacio-8);
 }
 
+/* Tres insignias: una sola fila en todos los anchos; con las dos columnas
+   del patrón, en celular la tercera quedaba sola. */
+[data-plantilla="rama"] .ud-insignias {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 /* Preguntas y cierre -------------------------------------------------------- */
 
 [data-plantilla="rama"] .rama__preguntas {
@@ -178,10 +184,6 @@
 /* Escritorio ------------------------------------------------------------------ */
 
 @media (min-width: 64rem) {
-  [data-plantilla="rama"] .ud-insignias {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
   [data-plantilla="rama"] .rama__proyectos {
     grid-auto-columns: calc((100% - var(--espacio-6) * 3) / 3.35);
   }

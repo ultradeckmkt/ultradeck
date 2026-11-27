@@ -102,8 +102,86 @@
       }
     </script>
 
-    <!-- [PENDIENTE: el JSON-LD de FAQPage se activa cuando las respuestas
-         tengan texto real.] -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Pueden reparar el techo con la nave en operación?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Las reparaciones menores se hacen sobre el techo, sin invadir el espacio ni interrumpir la operación de la empresa que ocupa la nave."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuánto tarda una reparación de filtraciones?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Depende del daño. Cuando se trata de pijas flojas o de reemplazar el sello, la reparación puede quedar lista en un plazo de un día a una semana, según la cantidad de reparaciones que se requieran."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué incluye la visita técnica de diagnóstico?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Un análisis hecho directamente sobre el techo: revisamos traslapes, sellos y pijas, y buscamos obstrucciones en canalones y bajantes pluviales. Todo queda registrado con fotografías para cualquier consulta posterior."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Atienden urgencias durante la temporada de lluvias?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, pero para reparar y sellar, el techo y el sello deben estar completamente secos, así que se necesitan días sin lluvia para poder trabajar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Conviene reparar por zonas o retechar toda la nave?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Depende del estado del techo. Si ya está oxidado, frágil o roto, se debe reemplazar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Trabajan con contratos anuales de mantenimiento?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Recomendamos dar mantenimiento rutinario al techo una vez al año."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo se dimensiona el sistema pluvial de una nave?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Se determina con base en la captación de agua del techo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Por qué se desborda un canalón aunque no esté tapado?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Porque sus dimensiones no son las adecuadas. Si el canalón es más chico de lo que corresponde, el agua que capta el techo supera lo que puede recibir."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cada cuánto conviene limpiar canalones y bajantes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Se pueden limpiar una vez al año, dentro del mantenimiento recomendado. Si su nave está en una zona arbolada, conviene revisar con más frecuencia que no se tapen con hojas o ramas."
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body data-page="mantenimiento">
     <!-- @include header -->
@@ -150,11 +228,19 @@
       <!-- Introducción ------------------------------------------------- -->
       <section class="mant__seccion" aria-labelledby="intro-titulo">
         <h2 class="mant__h2" id="intro-titulo">
-          [PENDIENTE: título de la introducción]
+          Mantenimiento preventivo anual y atención de urgencias
         </h2>
         <div class="mant__texto">
-          <p>[PENDIENTE: párrafo que explique el alcance de la rama.]</p>
-          <p>[PENDIENTE: párrafo que explique para quién es.]</p>
+          <p>
+            Una vez al año damos mantenimiento preventivo al techo de su nave:
+            reponemos las pijas donde hace falta, limpiamos el techo y los
+            canalones, y hacemos una reposición general de sellos.
+          </p>
+          <p>
+            Cuando el techo presenta un problema, atendemos la urgencia según
+            el caso. Si no se puede resolver de raíz en el momento, dejamos una
+            solución provisional y programamos la reparación definitiva.
+          </p>
         </div>
       </section>
 
@@ -226,7 +312,9 @@
               en temporada de lluvias.
             </p>
             <ul class="mant__lista">
-              <li>[PENDIENTE: confirmar alcance con el cliente]</li>
+              <li>Reposición de pijas donde haga falta</li>
+              <li>Limpieza del techo y de los canalones</li>
+              <li>Reposición general de sellos</li>
             </ul>
           </article>
 
@@ -237,7 +325,9 @@
               urgencia cuando el problema ya está.
             </p>
             <ul class="mant__lista">
-              <li>[PENDIENTE: confirmar alcance con el cliente]</li>
+              <li>Atención según el problema que presente el techo</li>
+              <li>Solución provisional si no se resuelve de raíz en el momento</li>
+              <li>Reparación definitiva programada</li>
             </ul>
           </article>
         </div>
@@ -260,7 +350,7 @@
           <li class="mant__bloque ud-tarjeta">
             <h3 class="mant__bloque-titulo">Diseño y dimensionamiento</h3>
             <p class="mant__bloque-texto">
-              Cálculo del sistema según la superficie de cubierta y la lluvia de
+              Cálculo del sistema según la superficie de techo y la lluvia de
               la zona.
             </p>
           </li>
@@ -292,8 +382,9 @@
       >
         <h2 class="mant__h2" id="operacion-titulo">Sin detener su operación</h2>
         <p class="mant__texto-claro">
-          [PENDIENTE: confirmar con el cliente cómo trabajan sin parar la
-          operación de la nave.]
+          La mayor parte del mantenimiento rutinario se hace desde arriba,
+          sobre el techo. Por eso, normalmente no ocupamos el espacio en uso
+          ni interrumpimos el trabajo dentro de su nave.
         </p>
       </section>
 
@@ -340,12 +431,6 @@
               <path d="M6 3h8l4 4v14H6z"/><path d="M9 13l2 2 4-4"/>
             </svg>
             REPSE
-          </li>
-          <li class="ud-insignia">
-            <svg class="ud-insignia__icono" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="8"/><path d="M8.5 12l2.5 2.5 4.5-5"/>
-            </svg>
-            ISO
           </li>
           <li class="ud-insignia">
             <svg class="ud-insignia__icono" viewBox="0 0 24 24" aria-hidden="true">
@@ -452,39 +537,73 @@
         <div class="mant__preguntas">
           <details class="ud-pregunta">
             <summary>¿Pueden reparar el techo con la nave en operación?</summary>
-            <p>[PENDIENTE: respuesta]</p>
+            <p>
+              Sí. Las reparaciones menores se hacen sobre el techo, sin
+              invadir el espacio ni interrumpir la operación de la empresa
+              que ocupa la nave.
+            </p>
           </details>
           <details class="ud-pregunta">
             <summary>¿Cuánto tarda una reparación de filtraciones?</summary>
-            <p>[PENDIENTE: respuesta]</p>
+            <p>
+              Depende del daño. Cuando se trata de pijas flojas o de
+              reemplazar el sello, la reparación puede quedar lista en un
+              plazo de un día a una semana, según la cantidad de
+              reparaciones que se requieran.
+            </p>
           </details>
           <details class="ud-pregunta">
             <summary>¿Qué incluye la visita técnica de diagnóstico?</summary>
-            <p>[PENDIENTE: respuesta]</p>
+            <p>
+              Un análisis hecho directamente sobre el techo: revisamos
+              traslapes, sellos y pijas, y buscamos obstrucciones en
+              canalones y bajantes pluviales. Todo queda registrado con
+              fotografías para cualquier consulta posterior.
+            </p>
           </details>
           <details class="ud-pregunta">
             <summary>¿Atienden urgencias durante la temporada de lluvias?</summary>
-            <p>[PENDIENTE: respuesta]</p>
+            <p>
+              Sí, pero para reparar y sellar, el techo y el sello deben
+              estar completamente secos, así que se necesitan días sin
+              lluvia para poder trabajar.
+            </p>
           </details>
           <details class="ud-pregunta">
             <summary>¿Conviene reparar por zonas o retechar toda la nave?</summary>
-            <p>[PENDIENTE: respuesta]</p>
+            <p>
+              Depende del estado del techo. Si ya está oxidado, frágil o
+              roto, se debe reemplazar.
+            </p>
           </details>
           <details class="ud-pregunta">
             <summary>¿Trabajan con contratos anuales de mantenimiento?</summary>
-            <p>[PENDIENTE: respuesta]</p>
+            <p>
+              Sí. Recomendamos dar mantenimiento rutinario al techo una vez
+              al año.
+            </p>
           </details>
           <details class="ud-pregunta">
             <summary>¿Cómo se dimensiona el sistema pluvial de una nave?</summary>
-            <p>[PENDIENTE: respuesta]</p>
+            <p>
+              Se determina con base en la captación de agua del techo.
+            </p>
           </details>
           <details class="ud-pregunta">
             <summary>¿Por qué se desborda un canalón aunque no esté tapado?</summary>
-            <p>[PENDIENTE: respuesta]</p>
+            <p>
+              Porque sus dimensiones no son las adecuadas. Si el canalón es
+              más chico de lo que corresponde, el agua que capta el techo
+              supera lo que puede recibir.
+            </p>
           </details>
           <details class="ud-pregunta">
             <summary>¿Cada cuánto conviene limpiar canalones y bajantes?</summary>
-            <p>[PENDIENTE: respuesta]</p>
+            <p>
+              Se pueden limpiar una vez al año, dentro del mantenimiento
+              recomendado. Si su nave está en una zona arbolada, conviene
+              revisar con más frecuencia que no se tapen con hojas o ramas.
+            </p>
           </details>
         </div>
       </section>

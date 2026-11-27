@@ -27,6 +27,8 @@ por SCNDAL.
 - Hosting en Vercel, repo en GitHub. Desarrollo local con `npx serve`.
 - El formulario usa una serverless function en `api/contact.js` con Resend
   (fase final del proyecto, no implementar hasta que se pida).
+  Destinatario confirmado por el cliente: las solicitudes de cotización
+  llegan a contacto@ultradeck.com.mx.
 
 ## Idioma
 - El sitio es solo en español por ahora. `lang="es-MX"` en todas las páginas.
@@ -198,6 +200,34 @@ Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
   (`/mantenimiento/#techos`) y "Canalones y bajantes"
   (`/mantenimiento/#canalones`); Blog sigue en la columna Empresa.
 - No hay página de contacto. Ver Contacto.
+
+### Obras para constructoras (quitadas)
+- ATP, ADN y AND eran constructoras, no plantas. El cliente autorizó quitar
+  las ocho obras que se hicieron para ellas: Alupack, Lenovo, Schneider
+  Electric México, American Standard, Michelin, Exel (DHL), Mabe y Oxxo.
+  No se vuelven a publicar.
+- Se quitaron de `/proyectos/` (quedan 14 obras) y de la barra de clientes
+  del home. No estaban en ningún carrusel.
+- La barra de clientes del home lleva las mismas 12 marcas que la cifra
+  (ver abajo), en sus dos listas.
+- El cliente va a mandar naves recientes para reemplazarlas; hay una nota
+  `[PENDIENTE]` en las dos listas.
+- La barra de clientes depende del número de marcas: `--duracion-clientes`
+  (tokens.css) está en 44s para 12 marcas, la misma velocidad que tenían
+  60s con 16. Si la lista cambia, se ajusta en proporción.
+- La sección "Obras realizadas para constructoras" de `/proyectos/` se
+  quitó, con su regla de CSS (`proy__texto`), que ya no usaba nadie más.
+- **La cifra "Marcas líderes atendidas" depende de las marcas publicadas en
+  `/proyectos/`.** Cuenta marcas distintas, no obras: Chrysler y Costco
+  tienen dos obras cada una y cuentan una vez. Hoy son 12 (Chrysler, Audi,
+  Honda, John Deere, Caterpillar, Costco, Daltile, Helvex, Technocast,
+  Cuprum, EMMSA y CPA). Está en tres lugares: el hero del home, Nosotros y
+  Proyectos. Cuando el cliente mande las naves recientes, se vuelve a
+  contar y se actualiza en los tres.
+- Rejilla de obras de `/proyectos/`: desde 64rem son tres por fila sobre
+  seis partes (dos por tarjeta), y una última fila incompleta se centra
+  (dos tarjetas desde la segunda parte; una sola, desde la tercera). Vale
+  con cualquier número de obras.
 
 ### Páginas ocultas
 - `/proyectos/` está oculta a la espera de las fotos del cliente. Su fuente
@@ -546,8 +576,22 @@ Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
   borde a borde. En escritorio, dos columnas: a la izquierda cápsula, H2 y
   párrafo; a la derecha los seis valores en una sola lista vertical, con su
   filete guinda. En celular se apilan: primero el texto, después la lista.
-- Misión y visión son redacción propia y siguen la regla de Terminología sin
-  excepción. Están pendientes de visto bueno del cliente.
+- Maquinaria (`nos__maquinas`): cinco tarjetas con imagen, nombre y
+  descripción, con la ficha del cliente (noviembre de 2026), en este orden:
+  acanaladora KR-18 Black (Knudson), acanaladora Zimmerman (Zimmerman
+  Metals), guillotina computarizada, foldeadora y prensa de cortina Combi
+  K-25 y foldeadora K-15 (las tres de CIDAN Machinery). Rejilla:
+      celular     una columna
+      48rem       dos columnas; la quinta a lo ancho y en horizontal
+      64rem       seis partes: arriba tres tarjetas de dos partes
+                  (acanaladoras y guillotina); abajo las dos foldeadoras de
+                  tres partes, en horizontal
+  Imagen en marco 4:3 sobre `--color-blanco`, completa (`object-fit:
+  contain`), con carga diferida.
+- Misión y visión tienen visto bueno del cliente (la misión, en su versión
+  de noviembre de 2026). Siguen la regla de Terminología sin excepción. Van
+  en dos tarjetas del mismo alto desde 48rem; en celular, apiladas, cada una
+  a su alto.
 
 ## Páginas de rama
 - `/construccion/` usa la plantilla de rama: `body` con
@@ -570,9 +614,32 @@ Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
   mantenimiento, confianza con insignias y marcas, carrusel de proyectos,
   preguntas frecuentes de los dos servicios, carrusel con las 8 notas del
   blog y cierre.
-- JSON-LD: dos `Service` (techos y canalones, con su ancla) y
-  `BreadcrumbList`; el de `FAQPage` va comentado hasta que las respuestas
-  sean reales.
+- JSON-LD: dos `Service` (techos y canalones, con su ancla),
+  `BreadcrumbList` y `FAQPage`, activo.
+- Preguntas frecuentes: las nueve tienen respuesta del cliente (noviembre de
+  2026), con la redacción ajustada a pantalla sin cambiar lo que afirman. El
+  JSON-LD de `FAQPage` repite las mismas preguntas y respuestas: si cambia
+  una, se actualiza en los dos lugares. En las respuestas se dice "techo",
+  no "cubierta" (ver Terminología).
+- Contenido del cliente (noviembre de 2026), con la redacción ajustada a
+  web. Si cambia un dato, se actualiza en todos los lugares donde aparece:
+      preventivo anual    reposición de pijas donde haga falta, limpieza
+                          del techo y de los canalones, reposición general
+                          de sellos. En el primer párrafo de la introducción
+                          y en la lista de "Mantenimiento preventivo"
+      urgencias           se atienden según el problema; si no se resuelve
+                          de raíz en el momento, solución provisional y
+                          reparación definitiva programada. En el segundo
+                          párrafo de la introducción y en la lista de
+                          "Mantenimiento correctivo"
+      nave en operación   el mantenimiento rutinario se hace casi todo sobre
+                          el techo; normalmente no invade el espacio en uso
+                          ni interrumpe la operación. En "Sin detener su
+                          operación", redactado distinto a la primera
+                          pregunta frecuente para no repetirla
+- Pendientes de esa página: la tarjeta "Limpieza y reparación" de canalones
+  (el cliente cubrió la limpieza anual, no la reparación), la meta
+  description y las fotos.
 
 ## Plantilla de servicio
 - La comparten las 4 páginas de servicio de Construcción: `body` con `data-plantilla="servicio"`
@@ -616,7 +683,10 @@ Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
       preguntas frecuentes desplegables
       llamada a la acción final
       notas relacionadas (3 tarjetas)
-- Cada nota lleva JSON-LD de Article, BreadcrumbList y FAQPage.
+- Cada nota lleva JSON-LD de Article y BreadcrumbList. El de FAQPage está
+  comentado en las ocho, con su código dentro del comentario, porque sus
+  preguntas frecuentes son texto provisional; se reactiva cuando tengan
+  contenido real (ver SEO).
 - Tarjetas de nota (patrón `ud-nota` en el home, `/mantenimiento/` y las
   páginas de servicio; `blog__*` en el índice del blog):
     · El título es el elemento principal: `--titulo-tarjeta`.
@@ -655,6 +725,30 @@ Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
   instrucción. Si falta, deja un marcador visible `[PENDIENTE: descripción]`.
 - Domicilio oficial: Priv. Juan Escutia 115, Col. Niños Héroes, C.P. 66052,
   General Escobedo, N.L. No uses otra dirección aunque aparezca en otra fuente.
+
+### Afirmaciones confirmadas por el cliente
+- **No hay certificación ISO.** Están en proceso, no la tienen. No publiques
+  "ISO" en insignias, títulos, textos ni JSON-LD hasta que el cliente
+  confirme la certificación. Las insignias vigentes son REPSE y Grúas
+  certificadas (más "35 años" en las ramas y Mantenimiento).
+- **Garantías reales**, las únicas que se pueden publicar:
+      10 años en lámina, contra defectos de fabricación
+      1 año en instalación y selladores
+  No existe garantía de cero filtraciones. No prometas techos "sin
+  filtraciones" ni "a prueba de goteras". El sistema SST Elite se describe por
+  lo que hace técnicamente: inyección de sello automatizada en los traslapes.
+  Dónde están publicadas (no van como cifra del hero):
+      home, sección SST Elite        un segundo recuadro "Garantías", debajo
+                                     del de "Maquinaria propia" y con sus
+                                     mismas clases (`inicio__maquinaria`)
+      /construccion/techos-metalicos/  un párrafo (`servicio__texto`) al
+                                     final de "Qué incluye", debajo de las
+                                     tarjetas de sistemas
+  Si cambian, se actualizan en esos dos lugares.
+- **Maquinaria propia** significa: los rollos y hojas de lámina se compran a
+  proveedores; toda la manipulación y el trabajo de la lámina se hace con
+  maquinaria propia, en taller o en sitio, según la especificación de cada
+  proyecto. Ultra Deck no fabrica la lámina: no lo des a entender.
 
 ## Imágenes
 - Se organizan por uso, no por página. Una misma foto vive en un solo lugar
@@ -706,6 +800,22 @@ Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
       servicios/domos-e-iluminacion/techo-con-domos-en-proceso.webp
                                    tarjeta "Domos e iluminación natural" de
                                    /construccion/
+- Maquinaria (`empresa/maquinaria/`), fichas de la sección de maquinaria
+  de /nosotros/. Fotos de catálogo sobre fondo blanco, salvo la KR-18, que
+  es foto en sitio:
+      acanaladora-kr18-black-knudson.webp   1600 × 1200
+      acanaladora-zimmerman.webp             900 × 300
+      guillotina-cidan.webp                 1600 × 1200
+      foldeadora-combi-k25-cidan.webp       1600 × 991
+      foldeadora-k15-cidan.webp              700 × 366   chica: se
+                                            amplía en celulares grandes y
+                                            tabletas; pedir una más grande
+      acanaladora-zimmerman-en-obra.webp    1600 × 1200  sin usar. No va
+                                            en /nosotros/ ni en
+                                            /construccion/techos-metalicos/
+                                            porque esas páginas ya usan
+                                            perfiladora-en-obra.webp, que
+                                            muestra algo parecido
 - `proyectos/`: una carpeta por obra, nombrada `marca-ubicacion` (por ejemplo
   `chrysler-ramos-arizpe`), con `portada.webp` y la galería numerada
   `01.webp`, `02.webp`…
@@ -727,6 +837,12 @@ Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
 - Hasta el lanzamiento, todas las páginas llevan meta robots
   "noindex, nofollow". No la quites sin instrucción.
 - No agregues ni quites `noindex` ni reglas de `robots` sin instrucción.
+- **Un bloque de datos estructurados (JSON-LD) no se publica con contenido
+  de relleno.** Si sus valores son texto provisional, ejemplos o marcadores
+  `[PENDIENTE]`, el bloque va comentado con una nota que diga cuándo se
+  reactiva, aunque el contenido visible de la página siga con el relleno.
+  Se reactiva cuando el texto sea real y coincida con lo que se ve en la
+  página.
 
 ## Tracking (fase final)
 - La conversión del formulario solo se dispara con el evento
