@@ -294,15 +294,11 @@
   text-align: left;
 }
 
-/* Sin foto, el marcador va arriba, como en el hero interior. */
+/* Sin foto, queda el respaldo de marca, como en el hero interior. */
 [data-page="inicio"] .inicio__rama-foto {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: start center;
-  padding: var(--espacio-4);
-  padding-top: calc(var(--espacio-24) + var(--espacio-4));
-  background-color: color-mix(in srgb, var(--color-apoyo) 22%, var(--color-fondo));
+  background: var(--respaldo-imagen);
 }
 
 [data-page="inicio"] .inicio__rama-imagen {
@@ -709,13 +705,6 @@
   font-family: var(--fuente-titulos);
   font-size: var(--texto-sm);
   font-weight: var(--peso-titulo);
-}
-
-[data-page="inicio"] .inicio__video-pendiente {
-  color: var(--color-texto-suave);
-  font-family: var(--fuente-texto);
-  font-size: var(--texto-xs);
-  font-weight: var(--peso-normal);
 }
 
 /* Flecha larga horizontal, al estilo de la referencia. */

@@ -159,14 +159,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/* Preguntas y cierre -------------------------------------------------------- */
-
-[data-plantilla="rama"] .rama__preguntas {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espacio-3);
-  margin-top: var(--espacio-8);
-}
+/* Cierre -------------------------------------------------------------------- */
 
 [data-plantilla="rama"] .rama__cierre {
   margin-top: var(--espacio-12);

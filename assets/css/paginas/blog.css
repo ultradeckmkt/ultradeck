@@ -36,7 +36,7 @@
   aspect-ratio: 16 / 10;
   place-items: center;
   padding: var(--espacio-4);
-  background-color: color-mix(in srgb, var(--color-apoyo) 22%, var(--color-fondo));
+  background: var(--respaldo-imagen);
 }
 
 /* Tarjetas -------------------------------------------------------------- */

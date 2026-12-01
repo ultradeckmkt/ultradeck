@@ -56,6 +56,35 @@
   );
   --desenfoque-header: blur(14px);
 
+  /* Respaldo de imagen: lo que se ve donde todavía no hay foto. Un degradado
+     diagonal de grafito azulado a azul de marca, con un acanalado vertical
+     muy tenue que recuerda la lámina. Sin texto. El punto más claro es el
+     mismo tono que tenían los huecos de foto, así que el texto encima no
+     pierde contraste. La versión clara es para las secciones en Tender
+     Light Blue. */
+  --respaldo-imagen:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 1.75rem,
+      color-mix(in srgb, var(--color-blanco) 4%, transparent) 1.75rem 2rem
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-apoyo) 22%, var(--color-fondo)) 0%,
+      color-mix(in srgb, var(--color-primario) 55%, var(--color-fondo)) 100%
+    );
+  --respaldo-imagen-claro:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 1.75rem,
+      color-mix(in srgb, var(--color-primario) 6%, transparent) 1.75rem 2rem
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-blanco) 30%, var(--color-apoyo)) 0%,
+      color-mix(in srgb, var(--color-primario) 16%, var(--color-apoyo)) 100%
+    );
+
   /* Tipografía
      Títulos (H1, H2, H3 y títulos de tarjeta): Archivo Bold semi expandida.
      Cifras, botones, menú y etiquetas: Archivo SemiBold de ancho normal.

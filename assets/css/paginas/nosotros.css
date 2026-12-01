@@ -53,10 +53,15 @@
   border-top: 2px solid var(--color-guinda-vivo);
 }
 
+/* El dato del hito puede ser un año o una época ("Finales de los noventa",
+   ~10.2em). No se parte: en la columna más angosta (cuatro columnas a
+   1024 px, ~181 px con barra de scroll) sobresale como mucho ~4 px hacia
+   el hueco entre hitos (--espacio-6), sin tocar el siguiente. */
 [data-plantilla="nosotros"] .nos__hito-anio {
   font-family: var(--fuente-titulos);
   font-size: var(--texto-lg);
   font-weight: var(--peso-titulo);
+  white-space: nowrap;
 }
 
 [data-plantilla="nosotros"] .nos__hito-texto {

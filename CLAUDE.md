@@ -122,8 +122,8 @@ por SCNDAL.
   todo a todos los agentes, incluidos de forma explícita GPTBot, ClaudeBot,
   PerplexityBot y Google-Extended, y declara el sitemap.
 - En modo mantenimiento no hay sitemap y `robots.txt` bloquea todo.
-- Las páginas siguen con `noindex` hasta el lanzamiento: el rastreo tiene que
-  estar permitido para que los buscadores vean ese `noindex`.
+- El sitio ya es indexable (ver SEO): solo `/proyectos/` (oculta) y la
+  carátula de mantenimiento conservan `noindex`.
 
 ### Redirecciones del sitio viejo (vercel.json)
 Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
@@ -318,7 +318,7 @@ Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
 - La tarjeta guinda de llamada a la acción de Servicios del home no usa el
   patrón: conserva su propio hover.
 - Ya son patrones compartidos: `ud-capsula`, `ud-boton`, `ud-carrusel`,
-  `ud-cta`, `ud-migas`, `ud-foto` y `ud-pendiente`, `ud-seccion-clara`,
+  `ud-cta`, `ud-migas`, `ud-foto` (respaldo de imagen), `ud-seccion-clara`,
   `ud-pasos`/`ud-paso`, `ud-proyecto`, `ud-nota`, `ud-pregunta` y `ud-hero`.
 - No inventes valores fuera del sistema: usa los tokens de tokens.css. Si un
   valor no está, no lo escribas suelto: decide si toca añadirlo al sistema.
@@ -394,7 +394,7 @@ Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
   las tarjetas. La sección de ramas sube `--espacio-24` (96 px, cerca de la
   mitad del alto de la barra) y la barra va por encima (`z-index: 1`, debajo
   del header y del botón de WhatsApp). Las tarjetas suman ese mismo valor a
-  su relleno superior (y el marcador de foto al suyo), así la barra nunca
+  su relleno superior, así la barra nunca
   tapa texto. Se conserva en celular, donde solo monta sobre la primera
   tarjeta.
 - Contenido abajo a la izquierda, con su ancho de lectura; desde 64rem, el
@@ -404,14 +404,16 @@ Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
   ahí. Así, entre ~600 y 1023 px miden ~360–600 px de alto en lugar de
   ~1000. Crecen si el contenido no cabe.
 - Fotos: Construcción usa `hero/estructura-metalica.webp` (obra en proceso);
-  Mantenimiento lleva el marcador `[PENDIENTE: foto de mantenimiento]` sobre
-  el mismo fondo que el hero interior sin foto.
+  Mantenimiento lleva el respaldo de imagen (ver Respaldos de imagen), como
+  el hero interior sin foto.
 - Degradado donde está el texto, con el fondo al 84 %: hasta 80rem, lineal
   desde abajo (pleno hasta el 70 % del alto, limpio arriba), porque el texto
   ocupa casi todo el ancho de la tarjeta; desde 80rem, radial desde la
   esquina del texto (abajo a la izquierda o a la derecha). Medido sobre la
   foto de Construcción: el párrafo da 5:1 o más (AA) en 390, 430, 480, 600,
-  768, 900, 1000, 1024, 1280, 1440 y 1920 px; sobre el marcador, 7.3:1.
+  768, 900, 1000, 1024, 1280, 1440 y 1920 px; sobre el marcador de texto
+  que había antes del respaldo, 7.3:1 (el respaldo no se ha medido; su
+  punto más claro es el mismo tono de aquel fondo).
 
 ### Títulos
 - H1, H2 y H3 de todo el sitio, y los títulos de tarjeta aunque no sean
@@ -520,9 +522,9 @@ Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
   la cotización la función `prepararModal` (apertura, cierre con botón,
   Escape y clic fuera, y foco). `scroll.js` detiene Lenis con cualquier
   `dialog.ud-modal` abierto.
-- **Número pendiente**: vive solo en el atributo `data-whatsapp-numero` del
-  formulario `#whatsapp-forma` (en `cotizacion.html`), marcado con
-  `[PENDIENTE]`. Solo dígitos, con lada de país y sin "+".
+- **Número**: `528115551490`, el teléfono oficial (ver Contenido). Vive solo
+  en el atributo `data-whatsapp-numero` del formulario `#whatsapp-forma` (en
+  `cotizacion.html`). Solo dígitos, con lada de país y sin "+".
 - El teléfono capturado no se envía a ningún lado todavía. Para mandarlo por
   correo con Resend se completa `registrarContacto(datos)` en
   `cotizacion.js` (está el `fetch` de ejemplo): sin esperar respuesta, para
@@ -554,7 +556,8 @@ Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
   también usan las ramas del home.
 - Es el patrón `ud-hero` de `patrones.css`. Clases, en el markup:
       ud-hero               la sección: tarjeta, degradado (::after)
-      ud-hero__foto         el fondo: la foto o, sin ella, el marcador
+      ud-hero__foto         el fondo: la foto o, sin ella, el respaldo de
+                            imagen
       ud-hero__imagen       la foto, a todo el fondo
       ud-hero__contenido    migas, cápsula, H1, entrada y botón, centrados
   Lo propio de cada plantilla (el `max-width` del H1 y la entrada) sigue en
@@ -588,6 +591,23 @@ Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
                   tres partes, en horizontal
   Imagen en marco 4:3 sobre `--color-blanco`, completa (`object-fit:
   contain`), con carga diferida.
+- El párrafo de "Certificaciones y cumplimiento" tiene contenido real
+  (texto entregado por el equipo, noviembre de 2026): REPSE, trabajo en
+  alturas y grúas certificadas, sin ISO (ver Afirmaciones confirmadas por
+  el cliente). Convive con las insignias REPSE y Grúas certificadas sin
+  repetirlas palabra por palabra.
+- Línea de tiempo (`nos__linea`), en orden cronológico: 1990 (fundación),
+  "Finales de los noventa" (especialización en naves industriales), "Década
+  de 2010" (maquinaria propia) y 2026 (división de mantenimiento). **Esas
+  dos fechas son aproximadas por década**: están a la espera de que el
+  cliente confirme los años exactos; cuando lleguen, se sustituyen por el
+  año de cuatro dígitos, como los demás.
+- El dato del hito (`nos__hito-anio`) no se parte (`white-space: nowrap`).
+  "Finales de los noventa" mide ~10.2em (~184 px a `--texto-lg`), medido
+  con las métricas de Archivo SemiBold; con cuatro columnas a 1024 px la
+  columna mide ~181–185 px, así que sobresale como mucho ~4 px hacia el
+  hueco entre hitos (`--espacio-6`, 24 px), sin tocar el siguiente. Si un
+  dato más largo entra a la línea, hay que volver a medir.
 - Misión y visión tienen visto bueno del cliente (la misión, en su versión
   de noviembre de 2026). Siguen la regla de Terminología sin excepción. Van
   en dos tarjetas del mismo alto desde 48rem; en celular, apiladas, cada una
@@ -600,8 +620,19 @@ Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
   (ver Mantenimiento).
 - Son páginas cortas de reparto: migas, hero a pantalla completa, introducción,
   tarjetas de los servicios de la rama, carrusel de proyectos, confianza con
-  insignias, preguntas frecuentes y cierre.
+  insignias y cierre.
+- **`/construccion/` no tiene preguntas frecuentes.** La sección se eliminó
+  (noviembre de 2026), con su regla `rama__preguntas` de `rama.css`: sus
+  cuatro preguntas (nave completa o envolvente, proyecto del cliente o
+  ingeniería, estados donde trabajan, tiempo de construcción) seguían sin
+  respuesta y la de ingeniería es una afirmación de responsabilidad
+  profesional que solo el cliente puede autorizar. Se repone cuando el
+  cliente conteste, entre la confianza y el cierre, con su `FAQPage`.
 - JSON-LD de `CollectionPage` (con las páginas hijas) y `BreadcrumbList`.
+- La introducción de `/construccion/` (título y dos párrafos) tiene
+  contenido real (texto entregado por el equipo, noviembre de 2026), con
+  enlaces a `/construccion/techos-metalicos/` ("el techo que la protege") y a
+  `/nosotros/` ("nuestra propia maquinaria").
 
 ## Mantenimiento
 - `/mantenimiento/` es la rama completa en una sola página y la página pilar
@@ -637,9 +668,11 @@ Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
                           ni interrumpe la operación. En "Sin detener su
                           operación", redactado distinto a la primera
                           pregunta frecuente para no repetirla
-- Pendientes de esa página: la tarjeta "Limpieza y reparación" de canalones
-  (el cliente cubrió la limpieza anual, no la reparación), la meta
-  description y las fotos.
+- La tarjeta "Limpieza y reparación" de canalones ya tiene texto (entregado
+  por el equipo, noviembre de 2026): "Desazolve de canalones y reparación
+  de sellos y uniones dañadas." El cliente había cubierto la limpieza anual,
+  no la reparación: falta que ratifique esa parte.
+- Pendientes de esa página: las fotos.
 
 ## Plantilla de servicio
 - La comparten las 4 páginas de servicio de Construcción: `body` con `data-plantilla="servicio"`
@@ -658,8 +691,65 @@ Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
       preguntas frecuentes: 4 `<details>`
       notas del blog relacionadas: 3 tarjetas
       cierre: la caja `ud-cta`
-- JSON-LD de `Service` y `BreadcrumbList`. El de `FAQPage` se activa solo
-  cuando las preguntas tengan texto real; mientras tanto va comentado.
+- JSON-LD de `Service` y `BreadcrumbList`. El de `FAQPage` se publica solo
+  cuando todas las preguntas de la página tienen texto real; mientras
+  tanto, una nota `[PENDIENTE]` en el `<head>` ocupa su lugar (ver abajo).
+- Las introducciones (título y dos párrafos) de las cuatro páginas tienen
+  contenido real (texto entregado por el equipo, noviembre de 2026). Enlaces
+  internos en ellas:
+      techos-metalicos      nota de goteras ("por donde más se filtra un
+                            techo metálico", sobre el traslape)
+      estructura-metalica   nota de reparar o cambiar ("ampliaciones de
+                            naves existentes")
+      muros-y-fachadas      ninguno
+      domos-e-iluminacion   nota de goteras ("de los primeros puntos que
+                            filtran")
+- Diferenciadores: la descripción de "REPSE" tiene contenido real (texto
+  entregado por el equipo, noviembre de 2026) y es la misma en las cuatro
+  páginas. Si cambia, se actualiza en las cuatro. Ya no queda ninguna
+  descripción de diferenciador en `[PENDIENTE]`.
+- Tarjetas de "Qué incluye": "Entrepisos y estructuras complementarias"
+  (estructura-metalica) y "Sustitución de domos existentes"
+  (domos-e-iluminacion) ya tienen el alcance descrito (texto entregado por
+  el equipo, noviembre de 2026), del mismo largo que sus vecinas:
+      Entrepisos   "Entrepisos metálicos, plataformas para equipo y
+                   pasarelas sobre la estructura existente."
+      Sustitución  "Cambio de domos amarillentos, cristalizados o que ya
+                   filtran.", con enlace a `/mantenimiento/` desde "que ya
+                   filtran"
+  **Sigue pendiente que el cliente ratifique lo que afirman**; si corrige
+  algo, se cambia solo en esa tarjeta (no aparecen en `/construccion/` ni
+  en el home). Ya no queda ninguna nota "confirmar alcance con el cliente"
+  en el sitio.
+- Preguntas frecuentes (respuestas entregadas por el equipo, noviembre de
+  2026):
+      techos-metalicos      las cuatro respondidas (SST Elite contra
+                            acanalada común, nave en operación, taller u
+                            obra, garantía). FAQPage activo. Enlaces: nota
+                            de goteras ("el punto por donde más se filtra
+                            un techo metálico") y /mantenimiento/ ("el
+                            mantenimiento", en la garantía)
+      estructura-metalica   tres preguntas, las tres respondidas (claros,
+                            obra nueva o ampliaciones, tiempo de
+                            fabricación y montaje). FAQPage activo.
+                            Enlace: nota de antes de lluvias ("la
+                            temporada de lluvias"). **La pregunta "¿Hacen
+                            el cálculo estructural o trabajan con el
+                            proyecto del cliente?" se eliminó**: responderla
+                            es una afirmación de responsabilidad
+                            profesional que solo el cliente puede
+                            autorizar. Se repone, con su respuesta y en el
+                            FAQPage, cuando él la autorice
+      muros-y-fachadas      las cuatro respondidas. FAQPage activo.
+                            Enlaces: nota de cada cuánto ("una vez al año",
+                            louvers) y nota de goteras ("buena parte de las
+                            filtraciones", remates)
+      domos-e-iluminacion   las cuatro respondidas. FAQPage activo. Enlace:
+                            /mantenimiento/ ("en cada mantenimiento",
+                            filtraciones)
+  El FAQPage sigue el formato del de `/mantenimiento/`. Sus preguntas y
+  respuestas coinciden palabra por palabra con las visibles, sin los
+  enlaces: si cambia una, se actualiza en los dos lugares.
 
 ## Blog
 - El índice vive en `/blog/` y las notas en `/blog/slug/`. La página pilar
@@ -683,10 +773,115 @@ Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
       preguntas frecuentes desplegables
       llamada a la acción final
       notas relacionadas (3 tarjetas)
-- Cada nota lleva JSON-LD de Article y BreadcrumbList. El de FAQPage está
-  comentado en las ocho, con su código dentro del comentario, porque sus
-  preguntas frecuentes son texto provisional; se reactiva cuando tengan
-  contenido real (ver SEO).
+- Cada nota lleva JSON-LD de Article, BreadcrumbList y FAQPage, los tres
+  activos. Si una nota nueva llega con preguntas provisionales, su FAQPage
+  va comentado hasta que tengan contenido real (ver SEO).
+- Las ocho notas tienen contenido real (texto entregado por el equipo):
+      goteras-en-naves-industriales    noviembre de 2026. Cuerpo, extracto
+                                       (tarjeta de /blog/; la meta
+                                       description es un texto propio, ver
+                                       SEO), 6 min de lectura y tres
+                                       preguntas frecuentes, con su FAQPage
+                                       activo. Falta la portada (la imagen
+                                       del Article sigue siendo la del hero)
+      cada-cuanto-dar-mantenimiento-techo-industrial
+                                       noviembre de 2026. Lo mismo, con 8
+                                       min de lectura. Enlaces internos en
+                                       el cuerpo: /mantenimiento/
+                                       ("mantenimiento preventivo"),
+                                       /mantenimiento/#canalones
+                                       ("canalones y bajantes"), y las notas
+                                       de antes de lluvias (desde la
+                                       entrada) y de reparar o cambiar
+                                       ("reemplazo de zona"). Falta la
+                                       portada
+      revisar-techo-nave-industrial-antes-de-lluvias
+                                       noviembre de 2026. Lo mismo, con 9
+                                       min de lectura. Usa el bloque de
+                                       tabla de la plantilla
+                                       (`nota__tabla`: revisión
+                                       desde adentro). Enlaces internos:
+                                       /mantenimiento/ ("reposición general
+                                       de sellos"), /mantenimiento/#canalones
+                                       ("canalones y bajantes"), y las notas
+                                       de canalones ("dimensionamiento"), de
+                                       reparar o cambiar ("reemplazo") y de
+                                       goteras ("Sellar sobre la mancha").
+                                       Falta la portada
+      canalones-nave-industrial-desbordan
+                                       noviembre de 2026. Lo mismo, con 9
+                                       min de lectura y tabla ("Por qué se
+                                       desborda un canalón limpio").
+                                       Enlaces internos:
+                                       /mantenimiento/#canalones
+                                       ("dimensionamiento" y "fabricar el
+                                       canalón a la medida"), y las notas de
+                                       goteras ("goteras de techo"), de cada
+                                       cuánto ("mantenimiento preventivo
+                                       anual") y de antes de lluvias ("sobre
+                                       todo al terminar el otoño"). Falta la
+                                       portada
+      mantenimiento-preventivo-vs-correctivo-techos
+                                       noviembre de 2026. Lo mismo, con 8
+                                       min de lectura y tabla ("Preventivo y
+                                       correctivo, lado a lado"; la primera
+                                       columna, de conceptos, no lleva
+                                       encabezado: celda `<td>` vacía).
+                                       Enlaces internos: /mantenimiento/
+                                       ("mantenimiento preventivo" y
+                                       "contrato anual de mantenimiento"),
+                                       /mantenimiento/#canalones ("canalones
+                                       y bajantes"), y las notas de goteras
+                                       ("la filtración finalmente se
+                                       manifiesta"), de antes de lluvias
+                                       ("entre marzo y abril") y de reparar
+                                       o cambiar ("deja de ser mantenimiento
+                                       y se vuelve obra"). Falta la portada
+      reparar-o-cambiar-techo-nave-industrial
+                                       noviembre de 2026. Lo mismo, con 8
+                                       min de lectura y tabla ("Qué indica
+                                       cada señal"). Enlaces internos:
+                                       /mantenimiento/ ("diagnóstico sobre
+                                       el techo"), /construccion/techos-metalicos/
+                                       ("reemplazo"), y las notas de cada
+                                       cuánto ("revisión anual"), y, dentro
+                                       de la tabla, de goteras ("Goteras en
+                                       puntos concretos") y de canalones
+                                       ("Canalón desbordado"). Falta la
+                                       portada
+      vida-util-techo-nave-industrial  noviembre de 2026. Lo mismo, con 8
+                                       min de lectura y tabla ("Qué alarga y
+                                       qué acorta la vida de un techo").
+                                       Enlaces internos: /mantenimiento/
+                                       ("diagnóstico sobre el techo", en la
+                                       tercera pregunta frecuente; el
+                                       JSON-LD lleva el texto sin enlace), y
+                                       las notas de cada cuánto ("revisión
+                                       anual", en la tabla), de canalones
+                                       ("desbordamientos"), de goteras ("Una
+                                       filtración pequeña") y de reparar o
+                                       cambiar ("decisión de reemplazo").
+                                       Falta la portada
+      costo-mantenimiento-techo-industrial
+                                       noviembre de 2026. Lo mismo, con 8
+                                       min de lectura y tabla ("Qué mueve el
+                                       costo de un mantenimiento"). No lleva
+                                       ninguna cifra de precio, rango ni
+                                       precio por metro cuadrado, y no se le
+                                       agregan. Enlaces internos:
+                                       /mantenimiento/ ("diagnóstico", en
+                                       "Cuándo conviene el contrato anual"),
+                                       /mantenimiento/#canalones ("canalones
+                                       y bajantes"), y las notas de
+                                       preventivo vs. correctivo
+                                       ("mantenimiento preventivo"), de
+                                       reparar o cambiar ("lámina
+                                       comprometida") y de antes de lluvias
+                                       ("en seco, antes de mayo", en la
+                                       tercera pregunta frecuente; el
+                                       JSON-LD lleva el texto sin enlace).
+                                       Falta la portada
+  A las ocho solo les falta la portada. Son indexables (ver SEO).
 - Tarjetas de nota (patrón `ud-nota` en el home, `/mantenimiento/` y las
   páginas de servicio; `blog__*` en el índice del blog):
     · El título es el elemento principal: `--titulo-tarjeta`.
@@ -720,11 +915,49 @@ Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
 - "Cubierta" solo como término técnico dentro de una descripción de producto,
   por ejemplo "cubierta tipo SST Elite".
 
+## Aviso de privacidad
+- `/aviso-de-privacidad/`, última actualización: 30 de noviembre de 2026.
+  Si cambia el texto, se cambia también esa fecha.
+- **Las cuatro cláusulas de noviembre de 2026 son texto provisional, a la
+  espera de que el cliente las valide** (redacción entregada por el equipo):
+      Finalidades del tratamiento   el párrafo de finalidades no necesarias
+                                    (información de servicios, visitas
+                                    técnicas, encuestas; cinco días hábiles
+                                    para negarse)
+      Transferencias de datos       sin transferencias salvo artículo 37
+                                    de la LFPDPPP; proveedores de
+                                    alojamiento y correo
+      Cómo ejercer sus derechos     correo o teléfono, veinte días hábiles,
+                                    área de administración como responsable
+      Uso de cookies                solo cookies técnicas. Al instalar Google
+                                    Tag Manager o Analytics, esta cláusula se
+                                    actualiza antes de ponerlos en operación
+- El procedimiento (correo, teléfono, requisitos, plazo) vive solo en
+  "Cómo ejercer sus derechos"; "Revocación del consentimiento" remite a él
+  y conserva lo propio de revocar (que se puede en cualquier momento y que
+  hay casos en que no se atiende de inmediato o se conservan datos).
+- Correo y teléfono del aviso: los oficiales (contacto@ultradeck.com.mx y
+  +52 81 1555 1490).
+- Sigue el comentario de que el área legal del cliente debe revisar y
+  aprobar el aviso completo.
+
 ## Contenido
 - No redactes textos de venta por tu cuenta. Usa el texto que se entrega en la
   instrucción. Si falta, deja un marcador visible `[PENDIENTE: descripción]`.
+  Las fotos que faltan no llevan marcador visible: ver Respaldos de imagen.
 - Domicilio oficial: Priv. Juan Escutia 115, Col. Niños Héroes, C.P. 66052,
   General Escobedo, N.L. No uses otra dirección aunque aparezca en otra fuente.
+- Teléfono oficial, único para llamadas y WhatsApp: **+52 81 1555 1490**.
+  No uses otro número aunque aparezca en otra fuente; los fijos anteriores
+  (+52 81 8190 0884 y +52 81 8190 0888) ya no se publican. Formatos:
+      texto visible     +52 81 1555 1490
+      enlace            tel:+528115551490
+      JSON-LD           "telephone": "+528115551490"
+      WhatsApp          data-whatsapp-numero="528115551490"
+  Dónde está: footer, modal de cotización, sección de cierre del home,
+  hero de /mantenimiento/, carátula de mantenimiento, JSON-LD de
+  Organization (Nosotros) y de los Service (servicios y Mantenimiento), y
+  el botón de WhatsApp. Si cambia, se actualiza en todos.
 
 ### Afirmaciones confirmadas por el cliente
 - **No hay certificación ISO.** Están en proceso, no la tienen. No publiques
@@ -828,14 +1061,92 @@ Todas permanentes (308). Cada URL vieja se atiende en sus tres formas —con
   sitio.
 - Toda imagen lleva `alt` descriptivo, salvo las decorativas (`alt=""`).
 
+### Respaldos de imagen
+- Donde todavía no hay foto no se ve texto de marcador: el hueco muestra un
+  respaldo de marca. Es el token `--respaldo-imagen` (tokens.css): degradado
+  diagonal de grafito azulado (`--color-apoyo` al 22 % sobre el fondo, el
+  tono que tenían los huecos) a azul de marca (`--color-primario` al 55 %
+  sobre el fondo), con un acanalado vertical muy tenue (blanco al 4 %, cada
+  2rem) que recuerda la lámina. `--respaldo-imagen-claro` es la versión
+  para secciones en Tender Light Blue (`ud-foto--clara`): de apoyo aclarado
+  a apoyo con 16 % de azul, acanalado en azul al 6 %.
+- Lo llevan, como `background`, los contenedores de foto:
+      ud-foto, ud-foto--clara         patrones.css: carruseles de proyectos,
+                                      tarjetas de nota del home,
+                                      /mantenimiento/ y servicio, SST Elite
+                                      del home, taller de /nosotros/ y
+                                      cuadrícula de /proyectos/
+      ud-hero__foto                   patrones.css: hero interior sin foto
+                                      (hoy /mantenimiento/)
+      nota__portada, nota__imagen     nota.css: portada y notas relacionadas
+      blog__foto                      blog.css: tarjetas del índice
+      inicio__rama-foto               inicio.css: rama Mantenimiento
+      proy__hero-foto                 proyectos.css: hero de /proyectos/
+- Qué foto va en cada hueco queda en un comentario HTML dentro del
+  contenedor (`<!-- [PENDIENTE: foto Chrysler] -->`). No se ve ni se anuncia:
+  el contenedor queda vacío para los lectores de pantalla. La clase
+  `ud-pendiente`, que pintaba el texto, se quitó.
+- Para poner la foto: se sustituye el comentario por el `<img>` (con `alt`
+  descriptivo, o `alt=""` si es decorativa), sin quitar el contenedor. El
+  `<img>` cubre el hueco (en los heros y la rama ya hay reglas para
+  `ud-hero__imagen` e `inicio__rama-imagen`; en los demás, `width: 100%`,
+  `height: 100%` y `object-fit: cover`), y el
+  respaldo queda debajo como fondo mientras carga. Si el contenedor tiene
+  relleno, se quita para esa foto.
+- El marcador del JSON-LD de las notas (la imagen del Article apunta a la
+  del hero) no es un respaldo: sigue hasta que haya portadas.
+
 ## SEO
-- Cada página lleva `<title>` y meta description únicos, canonical, Open Graph
-  y un solo `<h1>`.
+- Cada página lleva `<title>` único, canonical absoluto y un solo `<h1>`.
+- **Title y meta description: todas las páginas publicables tienen los
+  suyos, propios** (noviembre de 2026; textos entregados por el equipo).
+  La description nunca lleva marcador: si no hay texto real, la etiqueta
+  no va (Google genera el fragmento). Máximo 160 caracteres. **Una
+  description que pasa no se recorta por frase: se reescribe para
+  aprovechar los 160 caracteres**, y la reescritura la entrega el equipo.
+- **La 404 y `/proyectos/` van sin description a propósito**: la 404 no se
+  indexa ni está en el sitemap, y `/proyectos/` está oculta y con
+  `noindex`. Al reactivar Proyectos, se le escribe la suya.
+- **Los títulos de las notas no llevan "| Ultra Deck"**, a propósito: la
+  marca ya va en la URL y en la description, y así los ocho caben en lo
+  que Google muestra (60 caracteres o menos). El `<title>` es una versión
+  corta del H1, que no cambia; el `headline` del JSON-LD de Article sigue
+  siendo el H1. Las demás páginas sí llevan la marca en el título.
+- Las descriptions de las ocho notas son textos propios (reescritos por
+  el equipo, noviembre de 2026), entre 142 y 157 caracteres; no son el
+  extracto. La tarjeta de cada nota en `/blog/` conserva el extracto
+  completo.
+- Open Graph y Twitter, justo debajo del canonical, en todas las páginas
+  publicables (no en la 404 ni en la carátula de mantenimiento):
+      og:type          `article` en las notas; `website` en el resto
+      og:locale        es_MX
+      og:title         igual que el `<title>`
+      og:description   igual que la meta description, con el mismo
+                       texto. Si cambia una, se cambia la otra
+      og:url           igual que el canonical
+      og:image         absoluta: la foto del hero de la página
+                       (construccion, sus servicios y nosotros); en el
+                       resto, `hero/inicio.webp`. Son WebP
+      twitter:card     summary_large_image (toma título, descripción e
+                       imagen de Open Graph)
+- `lang="es-MX"` en todas. sitemap.xml y robots.txt: ver Sitemap, robots y
+  redirecciones (revisados en noviembre de 2026: 18 URLs absolutas, sin
+  /proyectos/, la 404 ni la carátula; robots abierto y con el sitemap).
 - Todo el contenido está en el HTML. No insertes texto, links ni datos de
   contacto con JavaScript: los rastreadores de IA no lo ejecutan.
 - Toda imagen lleva `alt` descriptivo, salvo las decorativas (`alt=""`).
-- Hasta el lanzamiento, todas las páginas llevan meta robots
-  "noindex, nofollow". No la quites sin instrucción.
+- **El sitio es indexable** desde noviembre de 2026: se quitó el meta
+  robots "noindex, nofollow" de todas las páginas, una vez que no quedó
+  ningún marcador en texto visible. Lo conservan solo:
+      mantenimiento-temporal.html   la carátula de mantenimiento
+      /proyectos/                   oculta y con marcadores visibles
+                                    (alcance y ubicación de las obras).
+                                    Al reactivarla, se quita solo cuando
+                                    esos textos sean reales
+  El `noindex` es una etiqueta suelta en el `<head>` de cada página;
+  `build.js` no tiene bandera para eso.
+- Antes de publicar texto con un marcador visible en una página
+  indexable, se reporta: el sitio ya no tiene la red del `noindex`.
 - No agregues ni quites `noindex` ni reglas de `robots` sin instrucción.
 - **Un bloque de datos estructurados (JSON-LD) no se publica con contenido
   de relleno.** Si sus valores son texto provisional, ejemplos o marcadores

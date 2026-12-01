@@ -28,14 +28,11 @@
   padding: var(--espacio-8) var(--margen-seccion-amplio);
 }
 
-/* El marcador va arriba para no encimarse con el título. */
+/* Sin foto, queda el respaldo de marca. */
 [data-plantilla="proyectos"] .proy__hero-foto {
   position: absolute;
   inset: 0;
-  display: grid;
-  padding: var(--espacio-4);
-  place-items: start center;
-  background-color: color-mix(in srgb, var(--color-apoyo) 22%, var(--color-fondo));
+  background: var(--respaldo-imagen);
 }
 
 [data-plantilla="proyectos"] .proy__hero::after {
